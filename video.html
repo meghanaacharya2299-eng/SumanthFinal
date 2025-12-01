@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Video — Unlocked</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffe4ec, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+    #video-container {
+      margin-top: 20px;
+    }
+    a.button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 12px;
+      border-radius: 8px;
+      background: black;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>🔒 Checking access...</h2>
+
+  <div id="locked" style="display:none;">
+    <p>This content is locked.</p>
+    <a class="button" href="index.html">Go back</a>
+  </div>
+
+  <div id="video-container" style="display:none;">
+    <video id="theVideo" width="640" controls autoplay>
+      <source src="video/your-video.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+
+  <script>
+    // Only show the video if the sessionStorage unlock token is present
+    (function(){
+      const unlocked = sessionStorage.getItem('unlocked');
+      if (unlocked === 'true') {
+        document.querySelector('h2').textContent = "Yay! Unlocked now you can watch the video!";
+        document.getElementById('video-container').style.display = 'block';
+        // Optionally remove the token so a fresh unlock is required next time
+        // sessionStorage.removeItem('unlocked');
+      } else {
+        document.querySelector('h2').textContent = "🔒 Locked";
+        document.getElementById('locked').style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>

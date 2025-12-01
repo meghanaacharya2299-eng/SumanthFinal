@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Video</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffe4ec, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    #video-container {
+      display: none;
+      margin-top: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      width: 240px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+    #error {
+      color: red;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>❓ What's your name?</h2>
+
+  <input id="password" type="text" placeholder="Type your name..." />
+  <button onclick="checkPassword()">Submit</button>
+  <div id="error"></div>
+
+  <div id="video-container">
+    <video width="320" controls autoplay>
+      <source src="video/your-video.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const answer = document.getElementById("password").value.trim().toLowerCase();
+      const valid = ["beansbath", "beansbaath"];
+
+      if (valid.includes(answer)) {
+        // mark as unlocked then go to the video page
+        sessionStorage.setItem('unlocked', 'true');
+        window.location.href = 'video.html';
+      } else {
+        document.getElementById("error").textContent = "Nope 😌 Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
